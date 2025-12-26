@@ -273,7 +273,7 @@ class App {
     }
 
     section.classList.remove('hidden');
-    summary.textContent = new this.checker().getSummary();
+    summary.textContent = this.checker.getSummary();
     list.innerHTML = this.checker.getWarningsHTML();
   }
 
