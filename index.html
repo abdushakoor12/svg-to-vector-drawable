@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVG to Android Vector Drawable Converter</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <h1 class="header-title">SVG to Vector Drawable</h1>
+        <p class="header-subtitle">Convert SVG files to Android Vector Drawable XML format</p>
+      </div>
+      <div class="mode-toggle">
+        <button class="mode-button active" data-mode="single">Single</button>
+        <button class="mode-button" data-mode="batch">Batch</button>
+      </div>
+    </header>
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-zone-icon">📁</div>
+        <p class="drop-zone-text">Drag & Drop SVG files here</p>
+        <p class="drop-zone-hint">or click to browse</p>
+        <button class="drop-zone-button" id="browseButton">Browse Files</button>
+        <input type="file" id="fileInput" accept=".svg,image/svg+xml" multiple hidden>
+      </div>
+    </section>
+
+    <!-- Code Editor Section (Single Mode) -->
+    <section class="code-editor-section" id="codeEditorSection">
+      <!-- Input Panel -->
+      <div class="code-panel">
+        <div class="code-panel-header">
+          <span class="code-panel-title">Input (SVG)</span>
+          <div class="code-panel-actions">
+            <button class="icon-button" id="clearButton" title="Clear">✕</button>
+            <button class="icon-button" id="pasteButton" title="Paste">📋</button>
+          </div>
+        </div>
+        <div class="textarea-wrapper">
+          <textarea class="code-textarea" id="svgInput" placeholder="Paste your SVG code here..."></textarea>
+        </div>
+      </div>
+
+      <!-- Output Panel -->
+      <div class="code-panel">
+        <div class="code-panel-header">
+          <span class="code-panel-title">Output (Vector Drawable XML)</span>
+          <div class="code-panel-actions">
+            <button class="icon-button" id="copyButton" title="Copy">📄</button>
+            <button class="icon-button" id="downloadButton" title="Download">⬇️</button>
+          </div>
+        </div>
+        <div class="textarea-wrapper">
+          <textarea class="code-textarea" id="xmlOutput" placeholder="Converted Vector Drawable XML will appear here..." readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warnings Section -->
+    <section class="warnings-section hidden" id="warningsSection">
+      <div class="warnings-header">
+        <span class="warnings-title">⚠️ Warnings</span>
+        <span class="warnings-summary" id="warningsSummary"></span>
+      </div>
+      <div class="warnings-list" id="warningsList"></div>
+    </section>
+
+    <!-- Convert Button -->
+    <section class="convert-section">
+      <button class="convert-button" id="convertButton">Convert to Vector Drawable</button>
+    </section>
+
+    <!-- Batch Progress Section -->
+    <section class="batch-progress-section hidden" id="batchProgressSection">
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+      </div>
+      <p class="progress-text" id="progressText">Processing...</p>
+    </section>
+
+    <!-- Batch Results Section -->
+    <section class="batch-results-section hidden" id="batchResultsSection">
+      <div class="batch-results-header">
+        <div>
+          <h2 class="batch-results-title">Results</h2>
+          <p class="batch-results-stats" id="batchStats"></p>
+        </div>
+        <button class="batch-download-button" id="batchDownloadButton">Download All (ZIP)</button>
+      </div>
+      <div class="file-list" id="fileList"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>SVG to Android Vector Drawable Converter</p>
+    </footer>
+  </div>
+
+  <!-- JSZip for batch ZIP generation (optional, loaded from CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
